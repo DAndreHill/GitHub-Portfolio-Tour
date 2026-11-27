@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Good Books</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 10px; }
+        th { background-color: #eee; }
+        .high-rating { background-color: lightgreen; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Good Books</h1>
+    <p id="status">Loading books...</p>
+    <table id="booksTable" hidden>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+        <tbody id="booksBody"></tbody>
+    </table>
+
+    <script>
+        async function loadBooks() {
+            const status = document.getElementById("status");
+            const table = document.getElementById("booksTable");
+            const tbody = document.getElementById("booksBody");
+
+            try {
+                const response = await fetch("/goodbooks");
+                if (!response.ok) {
+                    throw new Error("Unable to load books");
+                }
+
+                const books = await response.json();
+
+                books.forEach(book => {
+                    const row = document.createElement("tr");
+                    if (book.rating >= 4) {
+                        row.classList.add("high-rating");
+                    }
+
+                    [book.id, book.title, book.author, book.rating]
+                        .forEach(value => {
+                            const cell = document.createElement("td");
+                            cell.textContent = value;
+                            row.appendChild(cell);
+                        });
+
+                    tbody.appendChild(row);
+                });
+
+                status.hidden = true;
+                table.hidden = false;
+            } catch (error) {
+                status.textContent = "Error: " + error.message;
+                status.classList.add("error");
+            }
+        }
+
+        loadBooks();
+    </script>
+</body>
+</html>

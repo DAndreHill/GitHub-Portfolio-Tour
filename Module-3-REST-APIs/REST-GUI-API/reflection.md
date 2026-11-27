@@ -1,0 +1,5 @@
+For this assignment, I created a graphical user interface GUI using Python and Tkinter to collect purchase information. The GUI allows users to enter a product ID, description, customer name, email address, and price. I also added a checkbox to indicate whether the purchase was made online or in-store.
+
+The program checks that all required fields are completed, the email address is valid, and the price does not exceed $1,000. Once the information is entered correctly, the GUI sends the data in JSON format to a Flask REST API using an HTTP POST request. The API then sends a response back to the GUI.
+
+One challenge I experienced was connecting the GUI to the Flask API. I initially received an error when submitting the purchase, but I fixed the issue by changing the port number. This assignment helped me better understand how different applications communicate with each other. I would like to learn more about how APIs connect to databases and store information.
