@@ -24,6 +24,20 @@ My goal was to develop a better understanding of how computer systems communicat
 
 This portfolio demonstrates my technical skills and understanding of interoperable systems.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Conclusion
 
 Throughout this course, I developed a better understanding of programming, APIs, and system integration. These assignments helped me improve my technical and problem-solving skills.
